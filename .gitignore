@@ -1,0 +1,33 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+.vercel/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.zip
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#234c3a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Mowgli Run — 3D Jungle Endless Runner</title>
+  </head>
+  <body>
+    <div id="app" data-state="ready">
+      <canvas id="game-canvas" aria-label="Mowgli Run 3D game canvas"></canvas>
+
+      <!-- Minimal Active HUD -->
+      <header id="hud" class="hud hidden">
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Score</span>
+            <span id="hud-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Distance</span>
+            <span id="hud-distance" class="stat-value">0 m</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Speed</span>
+            <span id="hud-speed" class="stat-value">32 km/h</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute audio">🔊</button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Mobile-Only Touch Controls (hidden automatically on desktop PC) -->
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="touch-cluster">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move left">◀</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-cluster touch-cluster-vertical">
+          <button id="touch-jump" class="touch-btn" type="button" aria-label="Jump">▲</button>
+          <button id="touch-slide" class="touch-btn" type="button" aria-label="Slide">▼</button>
+        </div>
+      </div>
+
+      <!-- Clean Start Overlay over live animated 3D jungle -->
+      <section id="overlay-start" class="overlay overlay-start">
+        <div class="start-header">
+          <h1 class="game-title">Mowgli Run</h1>
+          <p class="game-subtitle">Endless Jungle Escape</p>
+        </div>
+        <div class="start-footer">
+          <p id="start-best" class="best-badge"></p>
+          <button id="btn-start" class="btn-primary" type="button">Play</button>
+          <p class="controls-hint controls-hint-pc">← → Move &nbsp;•&nbsp; Space / ↑ Jump &nbsp;•&nbsp; ↓ Slide</p>
+          <p class="controls-hint controls-hint-mobile">Swipe or use buttons to Move, Jump &amp; Slide</p>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="overlay-pause" class="overlay hidden">
+        <div class="panel-card">
+          <h2 class="panel-title">Paused</h2>
+          <button id="btn-resume" class="btn-primary" type="button">Resume</button>
+          <button id="btn-restart-pause" class="btn-secondary" type="button">Restart</button>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-gameover" class="overlay hidden">
+        <div class="panel-card">
+          <h2 class="panel-title">Game Over</h2>
+          <p id="go-reason" class="panel-reason">Caught in the jungle!</p>
+          <div class="result-grid">
+            <div class="result-box">
+              <span class="stat-label">Score</span>
+              <span id="go-score" class="stat-value">0</span>
+            </div>
+            <div class="result-box">
+              <span class="stat-label">Distance</span>
+              <span id="go-distance" class="stat-value">0 m</span>
+            </div>
+            <div class="result-box">
+              <span class="stat-label">Best</span>
+              <span id="go-best" class="stat-value">0</span>
+            </div>
+          </div>
+          <button id="btn-play-again" class="btn-primary" type="button">Play Again</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
